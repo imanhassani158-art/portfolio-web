@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Full Stack MERN Developer</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Great+Vibes&family=Montserrat:wght@300;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f7f4ee;
+      color: #000;
+      scroll-behavior: smooth;
+    }
+
+    /* ANIMATION BASE */
+    section {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FLOAT TITLE */
+    @keyframes float {
+      0% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      z-index: 100;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #000;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: #000;
+      transition: 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* SECTION */
+    section {
+      min-height: 100vh;
+      padding: 80px 10%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .section-title {
+      font-size: 32px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 40px;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* HOME */
+    #home {
+      position: relative
+    }
+
+    .title {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      animation: float 5s infinite ease-in-out
+    }
+
+    .initial {
+      font-family: 'Great Vibes', cursive;
+      font-size: 200px;
+      position: absolute;
+      left: -180px;
+      top: -90px;
+      opacity: 0.2;
+    }
+
+    .portfolio {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      letter-spacing: 3px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 5px;
+    }
+
+    .name {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeIn 2s forwards 1.5s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1
+      }
+    }
+
+    /* ABOUT */
+    #about {
+      background: #fff
+    }
+
+    #about p {
+      max-width: 800px;
+      line-height: 1.8;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 80%
+    }
+    .skill-title {
+      margin-top: 20px;
+      position: absolute;
+      top: 80px;
+    }
+    .skill {
+      padding: 60px 0;
+      width: 100%;
+      background: #fff;
+      font-size: 14px;
+      transition: 0.4s;
+    }
+
+    .skill:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      width: 90%;
+    }
+
+    .project {
+      background: #fff;
+      padding: 25px;
+      text-align: left;
+      transition: 0.4s;
+    }
+
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, .15);
+    }
+
+    .project h3 {
+      margin-bottom: 10px
+    }
+
+    /* CERTIFICATIONS */
+    .certifications {
+      display: flex;
+        gap: 20px;
+    }
+
+    .certif {
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .doc-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .doc-link:hover {
+      text-decoration: underline;
+    }
+
+    /* CONTACT */
+    #contact p {
+      font-size: 16px
+    }
+
+    #skills {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    #projects {
+       display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    #projects-title {
+      margin-top: 80px;
+      margin-bottom: 50px;
+    }
+    #certifications {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    #certifications-title {
+      margin-top: 80px;
+      margin-bottom: 50px;
+    }
+    
+    #skills-title {
+      display: flex;
+      width: 100%;
+      height: 14%;
+      justify-content: center;
+      text-align: center;
+      margin-top: 80px;
+      margin-bottom: 50px;
+    }
+
+    @media(max-width:768px) {
+      .initial {
+        font-size: 120px;
+        left: -100px;
+        top: -60px
+      }
+
+      .portfolio {
+        font-size: 42px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#certifications">CERTIFICATIONS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="title">
+      <div class="initial">P</div>
+      <div class="portfolio">PORTFOLIO</div>
+      <div class="subtitle">FULL STACK MERN DEVELOPER</div>
+    </div>
+    <div class="name">IMANE HASSANI</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div>
+      <h2>About Me</h2><br>
+      <p>
+        I am My name is Imane, I'm 20 years old, and I recently graduated with a degree in digital infrastructure.
+        In this program, I developed skills in system and server administration, virtualization, automation, and
+        scripting.
+        I'm also currently an intern at ark-x, where I've further developed my web development skills.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 id="skills-title">Skills</h2>
+    <div class="skills">
+      <div class="skill">MongoDB</div>
+      <div class="skill">Express.js</div>
+      <div class="skill">React.js</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">JavaScript (ES6+)</div>
+      <div class="skill">REST APIs</div>
+      <div class="skill">Git & GitHub</div>
+      <div class="skill">JWT Authentication</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 id="projects-title">projects</h2>
+    <div class="projects">
+      <div class="project">
+        <h3>Blog backend(MERN)</h3>
+        <p>Authentication, CRUD, roles, MongoDB Atlas</p>
+        <p><strong>GitHub :</strong><a
+            href="https://github.com/imanhassani158-art/blog_backend">https://github.com/imanhassani158-art/blog_backend</a>
+        </p>
+      </div>
+      <div class="project">
+        <h3>Sessions & Cookies App</h3>
+        <p>Security, Express sessions, MongoDB</p>
+        <p><strong>GitHub :</strong> <a
+            href="https://github.com/imanhassani158-art/sessions-and-cookies">https://github.com/imanhassani158-art/sessions-and-cookies</a>
+        </p>
+      </div>
+      <div class="project">
+        <h3>blog backend with Mongoose</h3>
+        <p>MongoDB</p>
+        <p><strong>GitHub :</strong><a
+            href="https://github.com/imanhassani158-art/blog-with-mongoose">https://github.com/imanhassani158-art/blog-with-mongoose</a>
+        </p>
+      </div>
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>HTML, CSS, JavaScript</p>
+        <p><strong>GitHub:</strong> link</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certifications">
+    <section id="certifications">
+  <h2 id="certifications-title">Certifications</h2>
+
+  <div class="certifications">
+    <div class="certif">
+      <strong>Agile & Scrum Certification</strong>
+      <a href="docs/certificate-adopt-an-agile-culture.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+
+    <div class="certif">
+      <strong>Learn JavaScript</strong>
+      <a href="docs/certificate-full-stack-js-mern-javaScript.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+
+    <div class="certif">
+      <strong>Learn Node.js</strong>
+      <a href="docs/certificate-full-stack-js-mern-NodeJs.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+
+    <div class="certif">
+      <strong>Learn TypeScript</strong>
+      <a href="docs/Certificate-Typescript.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+
+    <div class="certif">
+      <strong>Learn Express</strong>
+      <a href="docs/Certificate-Learn-Express.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+
+    <div class="certif">
+      <strong>MongoDB</strong>
+      <a href="docs/certificate-full-stack-js-mern-MongoDB.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+
+    <div class="certif">
+      <strong>Git-GitHub</strong>
+      <a href="docs/certificate-advanced-git-github-65ba32c3e882778e820eab97.pdf" target="_blank" class="doc-link">📄 Document Certificat</a>
+    </div>
+  </div>
+</section>
+
+
+
+  <script>
+    // Reveal animations on scroll
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: .2 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+
+</html>
